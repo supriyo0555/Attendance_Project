@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Smart Attendance Management System using HTML, CSS, and JavaScript" />
+    <meta name="author" content="Supriyo Ghosh" />
+    <title>Smart Attendance Management System</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <h1>📋 Smart Attendance Management</h1>
+        <p>Digital | Fast | Reliable</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Student Input Section -->
+        <section class="card">
+            <h2>Add Student</h2>
+            <form id="studentForm" onsubmit="event.preventDefault(); addStudent();">
+                <label for="name">Student Name</label>
+                <input type="text" id="name" placeholder="Enter student name" required />
+                <button type="submit">➕ Add</button>
+            </form>
+        </section>
+
+        <!-- Attendance List Section -->
+        <section class="card">
+            <h2>Attendance List</h2>
+            <table aria-label="Student Attendance Table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentList">
+                    <!-- Dynamic Rows -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+
+    <!-- Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <h3>Confirmation</h3>
+            <p>Are you sure you want to remove this student?</p>
+            <div class="modal-actions">
+                <button id="confirmDelete">Yes</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
